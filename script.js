@@ -13,7 +13,7 @@ const multiply = (multiNum1, multiNum2) => multiNum1 * multiNum2;
 const divide = (divNum1, divNum2) => divNum1 / divNum2;
 
 // Make three variables: first number, operator, second number.
-let firstNumber = 0;
+let firstNumber = "";
 let secondNumber = 0;
 let operator = 0;
 
@@ -32,4 +32,13 @@ function operate(operator, firstNumber, secondNumber) {
     }
 }
 
-console.log(operate("*", 3, 3));
+// Events
+const calcText = document.querySelector(".calc-text");
+const digits = document.querySelectorAll(".digit");
+
+digits.forEach((digit) => {
+    digit.addEventListener("click", () => {
+        firstNumber += digit.textContent;
+        calcText.textContent = firstNumber;
+    });
+});
