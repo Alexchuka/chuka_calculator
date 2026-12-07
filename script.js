@@ -2,17 +2,34 @@
 
 // Function to add two numbers
 const add = (addNum1, addNum2) => addNum1 + addNum2;
-console.log(add("5", "10")); 
 
 // Function to substract two numbers
-const substract = (subsNum1, subsNum2) => subsNum1 - subsNum2;
-console.log(substract(10, 5));
+const subtract = (subsNum1, subsNum2) => subsNum1 - subsNum2;
 
 // Function to Multiply two numbers
 const multiply = (multiNum1, multiNum2) => multiNum1 * multiNum2;
-console.log(multiply(5, 5));
 
 // Function to Divide two numbers
 const divide = (divNum1, divNum2) => divNum1 / divNum2;
-console.log(divide(50, 5));
 
+// Make three variables: first number, operator, second number.
+let firstNumber = 0;
+let secondNumber = 0;
+let operator = 0;
+
+// Operate function
+function operate(operator, firstNumber, secondNumber) {
+    if (operator === "+") {
+        return add(firstNumber, secondNumber);
+    } else if (operator === "-") {
+        return subtract(firstNumber, secondNumber);
+    } else if (operator === "/") {
+        return divide(firstNumber, secondNumber);
+    } else if (operator === "*") {
+        return multiply(firstNumber, secondNumber);
+    } else {
+        return "";
+    }
+}
+
+console.log(operate("*", 3, 3));
