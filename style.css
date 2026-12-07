@@ -1,0 +1,30 @@
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    justify-content: center;
+    align-items: center;
+}
+
+.calc-text {
+    font-size: 1.5em;
+    width: 300px;
+    overflow: auto;
+}
+
+.calc-wrapper .btn {
+    display: flex;
+    width: 300px;
+    height: 60px;
+}
+
+.btn button {
+    flex: 1;
+    font-size: 1.5em;
+}
