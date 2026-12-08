@@ -14,31 +14,48 @@ const divide = (divNum1, divNum2) => divNum1 / divNum2;
 
 // Make three variables: first number, operator, second number.
 let firstNumber = "";
-let secondNumber = 0;
-let operator = 0;
+let secondNumber = "";
+let operator = "";
 
 // Operate function
 function operate(operator, firstNumber, secondNumber) {
-    if (operator === "+") {
-        return add(firstNumber, secondNumber);
-    } else if (operator === "-") {
-        return subtract(firstNumber, secondNumber);
-    } else if (operator === "/") {
-        return divide(firstNumber, secondNumber);
-    } else if (operator === "*") {
-        return multiply(firstNumber, secondNumber);
-    } else {
-        return "";
-    }
+  if (operator === "+") {
+    return add(firstNumber, secondNumber);
+  } else if (operator === "-") {
+    return subtract(firstNumber, secondNumber);
+  } else if (operator === "/") {
+    return divide(firstNumber, secondNumber);
+  } else if (operator === "*") {
+    return multiply(firstNumber, secondNumber);
+  } else {
+    return "";
+  }
 }
 
 // Events
 const calcText = document.querySelector(".calc-text");
 const digits = document.querySelectorAll(".digit");
+const calculators = document.querySelectorAll(".calculate");
 
+// Event for every number clicked.
 digits.forEach((digit) => {
-    digit.addEventListener("click", () => {
-        firstNumber += digit.textContent;
-        calcText.textContent = firstNumber;
+  digit.addEventListener("click", () => {
+    if (operator === "") {
+       firstNumber += digit.textContent;
+       calcText.textContent = firstNumber;
+    } else {
+        secondNumber += digit.textContent;
+        calcText.textContent = secondNumber;
+    }
+    console.log(`${firstNumber} ${operator} ${secondNumber}`);
+  });
+});
+
+// Event for every Operator clicked.
+calculators.forEach((calculator) => {
+    calculator.addEventListener("click", () => {
+        operator = calculator.textContent;
+        calcText.textContent = operator;
     });
 });
+
